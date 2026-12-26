@@ -42,6 +42,7 @@ module.exports = {
       start: info.running("start.js"),
       startNoGateway: info.running("start-no-gateway.js"),
       gateway: info.running("gateway.js"),
+      webapp: info.running("webapp.js"),
       setup: info.running("setup.js"),
       model: info.running("model.js"),
       update: info.running("update.js"),
@@ -84,6 +85,10 @@ module.exports = {
           text: "Gateway",
           href: "gateway.js",
         }, {
+          icon: "fa-solid fa-window-maximize",
+          text: "Open Web UI",
+          href: "webapp.js",
+        }, {
           icon: "fa-solid fa-rocket",
           text: "Launch",
           href: "start.js",
@@ -118,6 +123,17 @@ module.exports = {
           text: "Choosing Model",
           href: "model.js",
         }]
+      } else if (running.webapp) {
+        return [{
+          default: true,
+          icon: "fa-solid fa-window-maximize",
+          text: "Web UI",
+          href: "webapp.js",
+        }, {
+          icon: "fa-solid fa-rocket",
+          text: "Launch",
+          href: "start.js",
+        }, resetItem, uninstallItem]
       } else if (running.update) {
         return [{
           default: true,
@@ -150,6 +166,10 @@ module.exports = {
           icon: "fa-solid fa-terminal",
           text: "Launch Without Gateway",
           href: "start-no-gateway.js",
+        }, {
+          icon: "fa-solid fa-window-maximize",
+          text: "Open Web UI",
+          href: "webapp.js",
         }, {
           icon: "fa-solid fa-microchip",
           text: "Choose Model",
